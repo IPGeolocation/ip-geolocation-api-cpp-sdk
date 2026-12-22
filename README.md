@@ -58,7 +58,7 @@ add_subdirectory(ip-geolocation-api-cpp-sdk)
 target_link_libraries(your_target PRIVATE ipgeolocation::ipgeolocation)
 ```
 
-### Install and use with `find_package`
+### Install and Use with `find_package`
 
 Install the SDK into a prefix and consume it with `find_package`:
 
@@ -430,7 +430,7 @@ try {
 
 ## Troubleshooting
 
-### Missing API key
+### Missing API Key
 
 Set `api_key` before making a lookup.
 
@@ -450,34 +450,34 @@ Increase `max_response_body_chars` in the client config if you expect unusually 
 
 `connect_timeout` must be less than or equal to `read_timeout`. Lower `connect_timeout` or raise `read_timeout` so the config validates.
 
-### Omitted response fields
+### Omitted Response Fields
 
 Response fields are `std::optional` so omitted fields stay omitted. Check `has_value()` before dereferencing, or rely on `value_or(...)` when a default is safe.
 
 ## Frequently Asked Questions
 
 <details>
-<summary>Can I request XML and still get typed models?</summary>
+<summary>Can I Request XML and Still Get Typed Models?</summary>
 No. Typed methods only support JSON. Use `LookupIpGeolocationRaw` or `BulkLookupIpGeolocationRaw` for XML.
 </details>
 
 <details>
-<summary>Does domain lookup work on the free plan?</summary>
+<summary>Does Domain Lookup Work on the Free Plan?</summary>
 No. Domain lookup is a paid-plan feature.
 </details>
 
 <details>
-<summary>Why are so many response fields <code>std::optional</code>?</summary>
+<summary>Why Are So Many Response Fields <code>std::optional</code>?</summary>
 Optional fields let the SDK preserve omitted API fields instead of inventing empty values for data the API did not send.
 </details>
 
 <details>
-<summary>Can I use the SDK without an IP address?</summary>
+<summary>Can I Use the SDK without an IP Address?</summary>
 Yes. Leave `ip` unset on single lookup to resolve the caller IP.
 </details>
 
 <details>
-<summary>What does <code>Close()</code> do?</summary>
+<summary>What Does <code>Close()</code> Do?</summary>
 It marks the client closed and releases the internal transport state. Closed clients cannot be reused.
 </details>
 
